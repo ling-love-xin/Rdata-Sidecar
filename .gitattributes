@@ -1,0 +1,16 @@
+# 自动检测文本文件，统一采用 LF 入库
+* text=auto
+
+# 明确指定纯文本文件使用 LF
+*.go text eol=lf
+*.md text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.json text eol=lf
+*.sh text eol=lf
+Makefile text eol=lf
+
+# 二进制文件（不转换）
+*.png binary
+*.jpg binary
+*.exe binary

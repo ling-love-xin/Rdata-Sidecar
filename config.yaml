@@ -1,0 +1,237 @@
+# Rdata-Sidecar 技术配置文件
+# 开发期使用，生产环境建议通过环境变量覆盖
+
+# 日志配置
+logging:
+  level: info          # 日志级别: debug, info, warn, error
+  format: json         # 日志格式: json, text
+  output: stdout       # 输出目标: stdout, file
+
+# JVM 桥接配置（用于 JDBC 驱动）
+jvm:
+  enabled: false       # 是否启用 JVM 桥接
+  java_home: ""        # Java 安装路径，空则使用系统 PATH
+  jvm_args:            # JVM 启动参数
+    - "-Xms256m"
+    - "-Xmx1024m"
+  bridge_jar: ""       # Java 桥接应用 JAR 包路径
+  health_check_interval: 30  # 健康检查间隔（秒）
+  idle_timeout: 300    # 空闲超时后关闭 JVM（秒）
+
+# 连接池默认配置
+pool:
+  max_open_conns: 25   # 最大打开连接数
+  max_idle_conns: 10   # 最大空闲连接数
+  conn_max_lifetime: 300   # 连接最大存活时间（秒）
+  conn_max_idle_time: 120    # 连接最大空闲时间（秒）
+
+  # 数据库特定连接池配置（可选，覆盖默认值）
+  database_pools:
+    mysql:
+      max_open_conns: 25
+      max_idle_conns: 10
+      conn_max_lifetime: 300
+      conn_max_idle_time: 120
+    postgresql:
+      max_open_conns: 20
+      max_idle_conns: 10
+      conn_max_lifetime: 300
+      conn_max_idle_time: 120
+    sqlite:
+      max_open_conns: 1
+      max_idle_conns: 1
+      conn_max_lifetime: 600
+      conn_max_idle_time: 300
+    oracle:
+      max_open_conns: 30
+      max_idle_conns: 15
+      conn_max_lifetime: 300
+      conn_max_idle_time: 120
+    sqlserver:
+      max_open_conns: 25
+      max_idle_conns: 10
+      conn_max_lifetime: 300
+      conn_max_idle_time: 120
+    clickhouse:
+      max_open_conns: 20
+      max_idle_conns: 10
+      conn_max_lifetime: 300
+      conn_max_idle_time: 120
+    mongodb:
+      max_open_conns: 20
+      max_idle_conns: 10
+      conn_max_lifetime: 300
+      conn_max_idle_time: 120
+    redis:
+      max_open_conns: 20
+      max_idle_conns: 10
+      conn_max_lifetime: 300
+      conn_max_idle_time: 120
+    duckdb:
+      max_open_conns: 1
+      max_idle_conns: 1
+      conn_max_lifetime: 600
+      conn_max_idle_time: 300
+    snowflake:
+      max_open_conns: 20
+      max_idle_conns: 10
+      conn_max_lifetime: 300
+      conn_max_idle_time: 120
+    
+    # 国产数据库连接池配置
+    gaussdb:
+      max_open_conns: 30
+      max_idle_conns: 15
+      conn_max_lifetime: 300
+      conn_max_idle_time: 120
+    dameng:
+      max_open_conns: 25
+      max_idle_conns: 10
+      conn_max_lifetime: 300
+      conn_max_idle_time: 120
+    oceanbase:
+      max_open_conns: 30
+      max_idle_conns: 15
+      conn_max_lifetime: 300
+      conn_max_idle_time: 120
+    kingbase:
+      max_open_conns: 25
+      max_idle_conns: 10
+      conn_max_lifetime: 300
+      conn_max_idle_time: 120
+    polardb:
+      max_open_conns: 30
+      max_idle_conns: 15
+      conn_max_lifetime: 300
+      conn_max_idle_time: 120
+
+# HTTP 服务器配置
+server:
+  host: localhost      # 监听地址
+  port: 0              # 监听端口，0 表示自动分配
+  read_timeout: 30     # 读取超时（秒）
+  write_timeout: 30    # 写入超时（秒）
+
+# 驱动器缓存配置
+driver_cache:
+  jdbc_jars_dir: "./internal/jdbc/driver_cache"  # JDBC JAR 文件缓存目录
+  auto_download: false                            # 是否自动下载缺失的驱动
+
+# 数据库驱动配置示例
+# 注意：实际使用时，数据库连接信息通过 JSON-RPC 接口传递
+# 这里仅作为参考配置
+database_examples:
+  # MySQL 示例
+  mysql_example:
+    driver: "mysql-native"
+    host: "localhost"
+    port: 3306
+    database: "test"
+    username: "root"
+    password: "${MYSQL_PASSWORD}"  # 支持环境变量引用
+
+  # PostgreSQL 示例
+  postgresql_example:
+    driver: "postgresql-native"
+    host: "localhost"
+    port: 5432
+    database: "test"
+    username: "postgres"
+    password: "${POSTGRES_PASSWORD}"
+
+  # SQLite 示例
+  sqlite_example:
+    driver: "sqlite-native"
+    database_path: "./data/test.db"
+
+  # DuckDB 示例
+  duckdb_example:
+    driver: "duckdb-native"
+    database_path: "./data/test.duckdb"
+
+  # ClickHouse 示例
+  clickhouse_example:
+    driver: "clickhouse-native"
+    host: "localhost"
+    port: 8123
+    database: "default"
+    username: "default"
+    password: "${CLICKHOUSE_PASSWORD}"
+
+  # MongoDB 示例
+  mongodb_example:
+    driver: "mongodb-native"
+    uri: "mongodb://localhost:27017/test"
+
+  # Redis 示例
+  redis_example:
+    driver: "redis-native"
+    host: "localhost"
+    port: 6379
+    password: "${REDIS_PASSWORD}"
+
+  # Snowflake 示例
+  snowflake_example:
+    driver: "snowflake-jdbc"
+    account: "your_account"
+    warehouse: "your_warehouse"
+    database: "your_database"
+    schema: "public"
+    username: "your_username"
+    password: "${SNOWFLAKE_PASSWORD}"
+
+  # ==================== 国产数据库示例 ====================
+  
+  # 华为 GaussDB 示例
+  gaussdb_example:
+    driver: "gaussdb-native"
+    host: "localhost"
+    port: 5432
+    database: "test"
+    username: "gaussdb"
+    password: "${GAUSSDB_PASSWORD}"
+
+  # 达梦数据库示例
+  dameng_example:
+    driver: "dameng-native"
+    host: "localhost"
+    port: 5236
+    database: "DAMENG"
+    username: "SYSDBA"
+    password: "${DAMENG_PASSWORD}"
+
+  # 蚂蚁 OceanBase 示例
+  oceanbase_example:
+    driver: "oceanbase-native"
+    host: "localhost"
+    port: 2881
+    database: "test"
+    username: "root@test"
+    password: "${OCEANBASE_PASSWORD}"
+
+  # 人大金仓 KingbaseES 示例
+  kingbase_example:
+    driver: "kingbase-native"
+    host: "localhost"
+    port: 54321
+    database: "test"
+    username: "SYSTEM"
+    password: "${KINGBASE_PASSWORD}"
+
+  # 阿里云 PolarDB 示例
+  polardb_example:
+    driver: "polardb-native"
+    host: "your-polardb.rds.aliyuncs.com"
+    port: 3306
+    database: "test"
+    username: "admin"
+    password: "${POLARDB_PASSWORD}"
+
+  # 腾讯云 TDSQL 示例
+  tdsql_example:
+    driver: "tdsql-native"
+    host: "your-tdsql.sql.tencentcdb.com"
+    port: 5480
+    database: "test"
+    username: "admin"
+    password: "${TDSQL_PASSWORD}"
